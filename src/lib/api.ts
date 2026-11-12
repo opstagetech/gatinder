@@ -6,7 +6,11 @@ export function friendlyError(e: unknown): string {
   const msg = (e as { message?: string })?.message ?? String(e);
   if (/Invalid login credentials/i.test(msg)) return 'E-mail ou senha incorretos.';
   if (/Email not confirmed/i.test(msg)) return 'Este e-mail ainda não foi confirmado no Supabase.';
-  if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) return 'Sem conexão com a internet. Tente de novo.';
+  if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return 'Sem conexão com a internet. Tente de novo.';
+    // Internet ok, mas o banco não respondeu: no plano grátis, o Supabase pausa após 7 dias sem uso
+    return 'Não consegui falar com o banco de dados. Se o sistema ficou dias sem uso, o projeto no Supabase pode estar pausado: o responsável precisa entrar no Supabase e clicar em "Restore project".';
+  }
   if (/row-level security|permission denied/i.test(msg)) return 'Sua conta não tem permissão para isso. Fale com o responsável.';
   if (/payload too large|exceeded the maximum/i.test(msg)) return 'A foto é grande demais.';
   return msg;
