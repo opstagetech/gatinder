@@ -98,7 +98,7 @@ Pedidos de junção no GitHub: [#1](https://github.com/opstagetech/gatinder/pull
 
 | Item | Risco | O que fazer |
 |---|---|---|
-| Supabase grátis pausa após 7 dias sem uso | Baixo com a TV ligada | Em férias longas, entrar no Supabase e clicar em *Restore* se pausar |
+| Supabase grátis pausa após 7 dias sem uso | **Já aconteceu** (12/11/2026, antes da TV estar ligada). Baixo com a TV ligada | O painel mostra "Não consegui falar com o banco de dados…". Entrar no Supabase → projeto Gatinder → *Restore project*. Os dados não se perdem |
 | Supabase grátis sem backup restaurável | Apagar um gato não tem volta | Usar status *Adotado* em vez de apagar |
 | Limites grátis (1 GB fotos, 500 MB banco) | Muito baixo (cada foto ~200–300 KB) | Nada |
 | Cloudflare Pages marcado como "legacy" | Baixo; projetos existentes seguem funcionando | Se o Cloudflare anunciar desligamento, migrar para Workers (mudança pequena) |
